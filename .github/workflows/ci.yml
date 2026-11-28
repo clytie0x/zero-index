@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Install C/C++ compiler
+        run: sudo apt-get update && sudo apt-get install -y gcc-14 g++-14
+
+      - name: Prepare large test sets
+        run: python3 tools/prepare_tests.py
+
+      - name: Compile and run all examples + exercise solutions
+        run: python3 tools/check_code.py
+        env:
+          ZI_GCC: gcc-14
+          ZI_GXX: g++-14
