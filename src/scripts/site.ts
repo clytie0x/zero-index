@@ -209,7 +209,7 @@ function copyText(text: string): Promise<void> {
 /* ---------- ปุ่มลองรันบนตัวรันโค้ดของเว็บ ---------- */
 
 /* รูปแบบลิงก์ตาม README ของ zero-ide คือ #lang=c&code=<deflate-raw แล้ว base64url>&in=<แบบเดียวกัน> */
-const IDE_URL = "https://ide.teerapat.codes/";
+const IDE_URL = "https://ide.teerapat.org/";
 const ICON_RUN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
 
 async function packForIde(text: string): Promise<string> {
